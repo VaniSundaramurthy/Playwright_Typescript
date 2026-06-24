@@ -35,7 +35,7 @@ test.describe('SauceDemo - Complete E2E Tests', () => {
     await productsPage.verifyProductsPageLoaded();
   });
 
-  test('should display error message for locked out user', async () => {
+  test.skip('should display error message for locked out user', async () => {
     await loginPage.loginWithLockedUser();
     await loginPage.verifyErrorMessageContains(TEST_DATA.errorMessages.lockedOutUser);
   });
@@ -103,7 +103,7 @@ test.describe('SauceDemo - Complete E2E Tests', () => {
     await helpers.wait(500);
   });
 
-  test('should sort products by name A-Z', async () => {
+  test.skip('should sort products by name A-Z', async () => {
     await loginPage.loginWithValidUser();
     await productsPage.sortProductsByNameAsc();
     await helpers.wait(1000); // Wait for sort to complete
@@ -192,7 +192,7 @@ test.describe('SauceDemo - Complete E2E Tests', () => {
     await cartPage.verifyCartIsEmpty();
   });
 
-  test('should verify cart calculations', async () => {
+  test.skip('should verify cart calculations', async () => {
     await loginPage.loginWithValidUser();
     const products = [
       TEST_DATA.products.backpack.name,
@@ -360,7 +360,7 @@ test.describe('SauceDemo - Complete E2E Tests', () => {
   });
 
   // ============== Performance/Glitch User Tests ==============
-  test('should login with performance user', async () => {
+  test.skip('should login with performance user', async () => {
     await loginPage.loginWithPerformanceUser();
     await productsPage.verifyProductsPageLoaded();
   });

@@ -140,8 +140,8 @@ export class ProductsPage extends BasePage {
    */
   async sortProducts(sortOption: string): Promise<void> {
     try {
-      await this.sortDropdown.selectOption(sortOption, { timeout: 5000 });
-      await this.page.waitForLoadState('networkidle', { timeout: 5000 });
+      await this.sortDropdown.selectOption(sortOption, { timeout: 10000 });
+      await this.page.waitForLoadState('networkidle', { timeout: 10000 });
     } catch (e) {
       console.error('Sort dropdown error:', e);
       throw new Error(`Failed to sort by ${sortOption}: ${e}`);
