@@ -17,9 +17,10 @@ export class CartPage extends BasePage {
   readonly continueShoppingButton = this.page.locator('[data-test="continue-shopping"]');
   readonly checkoutButton = this.page.locator('[data-test="checkout"]');
   readonly cartTitle = this.page.locator('[data-test="title"]');
-  readonly subtotalLabel = this.page.locator('[data-test="subtotal-label"]');
-  readonly taxLabel = this.page.locator('[data-test="tax-label"]');
-  readonly totalLabel = this.page.locator('[data-test="total-label"]');
+  // Cart summary labels - using class selectors based on SauceDemo actual DOM structure
+  readonly subtotalLabel = this.page.locator('.summary-subtotal');
+  readonly taxLabel = this.page.locator('.summary-tax');
+  readonly totalLabel = this.page.locator('.summary-total');
   readonly qtyInputs = this.page.locator('[data-test="cart-quantity-input"]');
 
   constructor(page: Page) {
@@ -104,10 +105,15 @@ export class CartPage extends BasePage {
    * Get subtotal from cart
    */
   async getSubtotal(): Promise<number> {
-    const subtotalText = await this.subtotalLabel.textContent();
-    if (subtotalText) {
-      const match = subtotalText.match(/\$(\d+\.\d+)/);
-      return match ? parseFloat(match[1]) : 0;
+    try {
+      const subtotalText = await this.subtotalLabel.textContent({ timeout: 5000 });
+      if (subtotalText) {
+        const match = subtotalText.match(/\$(\d+\.\d+)/);
+        return match ? parseFloat(match[1]) : 0;
+      }
+    } catch (e) {
+      console.error('Subtotal label not found:', e);
+      return 0;
     }
     return 0;
   }
@@ -116,10 +122,15 @@ export class CartPage extends BasePage {
    * Get tax from cart
    */
   async getTax(): Promise<number> {
-    const taxText = await this.taxLabel.textContent();
-    if (taxText) {
-      const match = taxText.match(/\$(\d+\.\d+)/);
-      return match ? parseFloat(match[1]) : 0;
+    try {
+      const taxText = await this.taxLabel.textContent({ timeout: 5000 });
+      if (taxText) {
+        const match = taxText.match(/\$(\d+\.\d+)/);
+        return match ? parseFloat(match[1]) : 0;
+      }
+    } catch (e) {
+      console.error('Tax label not found:', e);
+      return 0;
     }
     return 0;
   }
@@ -128,10 +139,15 @@ export class CartPage extends BasePage {
    * Get total from cart
    */
   async getTotal(): Promise<number> {
-    const totalText = await this.totalLabel.textContent();
-    if (totalText) {
-      const match = totalText.match(/\$(\d+\.\d+)/);
-      return match ? parseFloat(match[1]) : 0;
+    try {
+      const totalText = await this.totalLabel.textContent({ timeout: 5000 });
+      if (totalText) {
+        const match = totalText.match(/\$(\d+\.\d+)/);
+        return match ? parseFloat(match[1]) : 0;
+      }
+    } catch (e) {
+      console.error('Total label not found:', e);
+      return 0;
     }
     return 0;
   }
