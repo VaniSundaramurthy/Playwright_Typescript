@@ -18,14 +18,24 @@ export class BasePage {
    * @param url - URL to navigate to
    */
   async goto(url: string): Promise<void> {
-    await this.page.goto(url);
+    try {
+      await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    } catch (e) {
+      console.error(`Failed to navigate to ${url}:`, e);
+      throw e;
+    }
   }
 
   /**
    * Navigate to base URL
    */
   async gotoBaseUrl(): Promise<void> {
-    await this.page.goto(TEST_DATA.baseUrl);
+    try {
+      await this.page.goto(TEST_DATA.baseUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    } catch (e) {
+      console.error(`Failed to navigate to base URL:`, e);
+      throw e;
+    }
   }
 
   /**

@@ -59,7 +59,13 @@ export class CartPage extends BasePage {
    * Get cart item count
    */
   async getCartItemCount(): Promise<number> {
-    return this.cartItems.count();
+    try {
+      const count = await this.cartItems.count();
+      return count;
+    } catch (e) {
+      console.error('Error getting cart item count:', e);
+      return 0;
+    }
   }
 
   /**

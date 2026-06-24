@@ -34,7 +34,12 @@ export class LoginPage extends BasePage {
    * @param username - Username to enter
    */
   async enterUsername(username: string): Promise<void> {
-    await this.usernameInput.fill(username);
+    try {
+      await this.usernameInput.fill(username, { timeout: 5000 });
+    } catch (e) {
+      console.error('Failed to enter username:', e);
+      throw e;
+    }
   }
 
   /**
@@ -42,14 +47,24 @@ export class LoginPage extends BasePage {
    * @param password - Password to enter
    */
   async enterPassword(password: string): Promise<void> {
-    await this.passwordInput.fill(password);
+    try {
+      await this.passwordInput.fill(password, { timeout: 5000 });
+    } catch (e) {
+      console.error('Failed to enter password:', e);
+      throw e;
+    }
   }
 
   /**
    * Click login button
    */
   async clickLoginButton(): Promise<void> {
-    await this.loginButton.click();
+    try {
+      await this.loginButton.click({ timeout: 5000 });
+    } catch (e) {
+      console.error('Failed to click login button:', e);
+      throw e;
+    }
   }
 
   /**

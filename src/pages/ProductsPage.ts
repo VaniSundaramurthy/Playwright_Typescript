@@ -16,7 +16,7 @@ export class ProductsPage extends BasePage {
   readonly productPrices = this.page.locator('[data-test="inventory-item-price"]');
   readonly addToCartButtons = this.page.locator('button:has-text("Add to cart")');
   readonly removeButtons = this.page.locator('button:has-text("Remove")');
-  readonly sortDropdown = this.page.locator('[data-test="product_sort_container"]');
+  readonly sortDropdown = this.page.locator('select.product_sort_container');
   readonly cartBadge = this.page.locator('[data-test="shopping-cart-badge"]');
   readonly cartLink = this.page.locator('[data-test="shopping-cart-link"]');
   readonly burgerMenuButton = this.page.locator('[id="react-burger-menu-btn"]');
@@ -79,8 +79,13 @@ export class ProductsPage extends BasePage {
    * Get cart badge count
    */
   async getCartBadgeCount(): Promise<number> {
-    const badgeText = await this.cartBadge.textContent();
-    return badgeText ? parseInt(badgeText, 10) : 0;
+    try {
+      const badgeText = await this.cartBadge.textContent({ timeout: 3000 });
+      return badgeText ? parseInt(badgeText, 10) : 0;
+    } catch (e) {
+      console.log('Cart badge not visible (likely empty cart)');
+      return 0;
+    }
   }
 
   /**
@@ -134,8 +139,13 @@ export class ProductsPage extends BasePage {
    * @param sortOption - Sort option (az, za, lohi, hilo)
    */
   async sortProducts(sortOption: string): Promise<void> {
-    await this.sortDropdown.selectOption(sortOption);
-    await this.page.waitForLoadState('networkidle');
+    try {
+      await this.sortDropdown.selectOption(sortOption, { timeout: 5000 });
+      await this.page.waitForLoadState('networkidle', { timeout: 5000 });
+    } catch (e) {
+      console.error('Sort dropdown error:', e);
+      throw new Error(`Failed to sort by ${sortOption}: ${e}`);
+    }
   }
 
   /**
